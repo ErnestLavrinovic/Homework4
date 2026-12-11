@@ -57,4 +57,7 @@ export const styles = StyleSheet.create({
         paddingTop: 24,
         paddingBottom: 80,
     },
+    scannerCamera: {
+        flex: 1,
+    },
 });
