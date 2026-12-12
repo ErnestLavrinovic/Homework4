@@ -60,4 +60,27 @@ export const styles = StyleSheet.create({
     scannerCamera: {
         flex: 1,
     },
+    scannerOverlay: StyleSheet.absoluteFill,
+    scannerShade: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    },
+    scannerGuideRow: {
+        flexDirection: 'row',
+        height: 220,
+    },
+    scannerGuide: {
+        width: 220,
+        height: 220,
+        borderWidth: 2,
+        borderColor: '#ffffff',
+    },
+    scannerCaptureButton: {
+        position: 'absolute',
+        bottom: 24,
+        alignSelf: 'center',
+    },
+    scannerBottomShade: {
+        flex: 1.4,
+    },
 });
