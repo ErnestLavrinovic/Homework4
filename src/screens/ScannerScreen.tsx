@@ -1,12 +1,16 @@
 ﻿import { CameraView, useCameraPermissions } from "expo-camera";
-import { ActivityIndicator, Pressable, Text, View, Alert } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { styles } from '../styles/styles';
 import { useRef, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { LayoutRectangle } from 'react-native';
 import type { BarcodeScanningResult } from "expo-camera";
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { AuthStackParamList } from '../../App';
 
-export default function ScannerScreen() {
+type Props = NativeStackScreenProps<AuthStackParamList, 'Skaitytuvas'>;
+
+export default function ScannerScreen({ navigation }: Props) {
     const [permission, requestPermission] = useCameraPermissions();
     const guideRowLayout = useRef<LayoutRectangle | null>(null);
     const [isScanning, setIsScanning] = useState(false);
@@ -39,7 +43,7 @@ export default function ScannerScreen() {
 
         scanRequested.current = false;
         setIsScanning(false);
-        Alert.alert('Nuskaitytas kodas', data);
+        navigation.replace('Priemimas', { code: data})
     }
 
     if (!permission) {

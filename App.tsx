@@ -10,12 +10,16 @@ import WarehouseScreen from './src/screens/WarehouseScreen';
 import { auth } from './src/services/firebase';
 import { styles } from './src/styles/styles';
 import ScannerScreen from './src/screens/ScannerScreen';
+import ReceiveScreen from './src/screens/ReceiveScreen';
+import ProductRegistrationScreen from './src/screens/ProductRegistrationScreen';
 
 export type AuthStackParamList = {
   Prisijungimas: undefined;
   Registracija: undefined;
   Sandelis: undefined;
   Skaitytuvas: undefined;
+  Priemimas: { code: string }
+  PrekesRegistracija: { code: string }
 };
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
@@ -38,13 +42,30 @@ export default function App() {
       <Stack.Navigator>
         {user ? (
           <>
-            <Stack.Screen name="Sandelis" component={WarehouseScreen} />
-            <Stack.Screen name="Skaitytuvas" component={ScannerScreen} />
+            <Stack.Screen
+              name="Sandelis"
+              component={WarehouseScreen} />
+            <Stack.Screen
+              name="Skaitytuvas"
+              component={ScannerScreen} />
+            <Stack.Screen
+              name="Priemimas"
+              component={ReceiveScreen}
+              options={{ title: 'Prekės priėmimas' }} />
+            <Stack.Screen
+              name="PrekesRegistracija"
+              component={ProductRegistrationScreen}
+              options={{ title: 'Nauja prekė' }}
+            />
           </>
         ) : (
           <>
-            <Stack.Screen name="Prisijungimas" component={LoginScreen} />
-            <Stack.Screen name="Registracija" component={RegisterScreen} />
+            <Stack.Screen
+              name="Prisijungimas"
+              component={LoginScreen} />
+            <Stack.Screen
+              name="Registracija"
+              component={RegisterScreen} />
           </>
         )}
       </Stack.Navigator>
