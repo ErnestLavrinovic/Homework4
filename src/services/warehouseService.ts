@@ -20,7 +20,7 @@ function getProductRef(code: string) {
 
 export async function findProductByCode(code: string): Promise<WarehouseProduct | null> {
 
-    const product = await getDocFromServer(getProductRef(code));
+    const product = await getDocFromServer(getProductRef(code)); //dokumento nuskaitymas
     if (!product.exists()) {
         return null;
     }
@@ -47,7 +47,7 @@ export async function receiveExistingProduct(code: string): Promise<number> {
 
     const productRef = getProductRef(code);
 
-    return runTransaction(db, async (transaction) => {
+    return runTransaction(db, async (transaction) => { //priemimo transakcija
         const product = await transaction.get(productRef);
 
         if (!product.exists()) {
@@ -93,7 +93,7 @@ export async function registerAndReceiveProduct(
             throw new Error('Šis kodas jau registruotas.');
         }
 
-        transaction.set(productRef, {
+        transaction.set(productRef, { //prekes sukurimas
             code,
             name: trimmedName,
             description: trimmedDescription,
@@ -122,7 +122,7 @@ export async function issueExistingProduct(code: string): Promise<number> {
         }
 
         const { name, quantity } = product.data();
-        const nextQuantity = issueOne(quantity);
+        const nextQuantity = issueOne(quantity); //tikrina likuti
 
         if (nextQuantity === null) {
             throw new Error('Prekės likutis lygus nuliui.');
@@ -133,7 +133,7 @@ export async function issueExistingProduct(code: string): Promise<number> {
             lastIssueId: issueRef.id,
         });
 
-        transaction.set(issueRef, {
+        transaction.set(issueRef, { //update issued product info
             productId: productRef.id,
             code,
             name: typeof name === 'string' ? name : code,

@@ -43,14 +43,14 @@ export default function ScannerScreen({ navigation }: Props) {
 
         scanRequested.current = false;
         setIsScanning(false);
-        navigation.replace('Priemimas', { code: data})
+        navigation.replace('Priemimas', { code: data}) // kodo perdavimas
     }
 
     if (!permission) {
         return <ActivityIndicator />;
     }
 
-    if (!permission.granted) {
+    if (!permission.granted) { //permission
         return (
             <View style={styles.container}>
                 {permission.canAskAgain ? (

@@ -24,7 +24,7 @@ export default function ReceiveScreen({ route, navigation }: Props) {
         setStatus('Ieškoma prekės…');
         setProduct(null);
 
-        async function checkProduct() {
+        async function checkProduct() { //paieska
             try {
                 const foundProduct = await findProductByCode(code);
 
@@ -71,7 +71,7 @@ export default function ReceiveScreen({ route, navigation }: Props) {
 
         try {
             const quantity = await issueExistingProduct(code);
-            setProduct((current) => current && { ...current, quantity });
+            setProduct((current) => current && { ...current, quantity }); //update quantity
         } catch {
             setOperationError('Nepavyko išduoti prekės.');
         } finally {
@@ -89,7 +89,7 @@ export default function ReceiveScreen({ route, navigation }: Props) {
                     <Pressable
                         accessibilityRole="button"
                         style={styles.authButton}
-                        onPress={() => navigation.navigate('PrekesRegistracija', { code })}
+                        onPress={() => navigation.navigate('PrekesRegistracija', { code })} //pereimas i registracijos langa
                     >
                         <Text style={styles.authButtonText}>Registruoti ir priimti</Text>
                     </Pressable>
@@ -113,7 +113,7 @@ export default function ReceiveScreen({ route, navigation }: Props) {
                             accessibilityRole="button"
                             style={styles.authButton}
                             onPress={handleIssue}
-                            disabled={isBusy || product.quantity <= 0}
+                            disabled={isBusy || product.quantity <= 0} //salyga
                         >
                             <Text style={styles.authButtonText}>
                                 {isIssuing ? 'Išduodama…' : 'Išduoti 1 vnt.'}
